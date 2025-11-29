@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="layout1">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste Clients</title>
+    <link rel="stylesheet" type="text/css" href="webjars/bootstrap/5.3.8/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-5" layout:fragment="content">
+    <div class="card mt-2">
+    <div class="card-body">
+    <form method="get" th:action="@{index}">
+        <label>Nom</label>
+        <input type="text" name="keyword" th:value="${keyword}">
+        <button class="btn btn-primary" type="submit">Cherchez</button>
+        <a class="btn btn-warning" th:href="@{/nouveauClient}">nouveau Client</a>
+    </form>
+    </div>
+    </div>
+
+    <table class="table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>NOM</th>
+            <th>AGE</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${clients}">
+            <td th:text="${c.id}"></td>
+            <td th:text="${c.nom}"></td>
+            <td th:text="${c.age}"></td>
+            <td>
+                <a class="btn btn-danger" th:href="@{delete(id=${c.id})}"
+                onclick="return confirm('Etes vous sur ?')">
+                    Supprimer
+                </a>
+                <a class="btn btn-success" th:href="@{edit(id=${c.id})}">
+                    Modifier
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+</body>
+</html>
